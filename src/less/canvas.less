@@ -75,3 +75,8 @@
         }
     }
 }
+
+// Core sizes ruler labels by the grid alone, which leaves them tiny on a large scene. See ruler-label-scale.js.
+#measurement .waypoint-label {
+    transform: ~"scale(calc(var(--ui-scale) * var(--sfrpg-ruler-label-scale, 1))) translate(var(--transformX), var(--transformY))";
+}
