@@ -27,8 +27,6 @@ export function narrativeInputFromShip(system, items, useAlternate) {
         tier: system.details.tier,
         size: system.details.size,
         isPC: !system.crew.useNPCCrew,
-        armorName: firstName(items, "starshipArmor"),
-        defensesName: firstName(items, "starshipDefensiveCountermeasure"),
         shieldName: firstName(items, "starshipShield"),
         crewSkillMods,
         overrides: {

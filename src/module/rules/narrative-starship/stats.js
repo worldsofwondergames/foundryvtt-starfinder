@@ -18,16 +18,6 @@ export function narrativeDCs(tier, useAlternate) {
 }
 
 /**
- * Reads the mark number from a name such as "Mk 7 armor".
- * @param {string|null|undefined} name
- * @returns {number|null}
- */
-export function markFromName(name) {
-    const match = /\bMk\s*(\d+)/i.exec(name ?? "");
-    return match ? Number(match[1]) : null;
-}
-
-/**
  * Shield threshold from the first word of the shield's name.
  * @param {string|null} shieldName Null when no shield is installed.
  * @returns {number}
@@ -77,14 +67,6 @@ export function skillBonusFromCrew(mods, tier) {
     return { value: Math.floor(1.5 * tier) + 5, guessed: true };
 }
 
-function markAdjustment(tier, marks) {
-    const present = marks.filter(m => m !== null);
-    if (!present.length) return 0;
-    if (Math.max(...present) >= tier) return 1;
-    if (present.every(m => m < tier / 2)) return -1;
-    return 0;
-}
-
 function isSet(value) {
     return typeof value === "number" && !Number.isNaN(value);
 }
@@ -95,24 +77,22 @@ function isSet(value) {
  *   skillBonus: number, skillBonusGuessed: boolean, sources: Object<string, string>}}
  */
 export function deriveNarrativeStats({
-    tier, size, isPC, armorName, defensesName, shieldName, crewSkillMods, overrides, useAlternate
+    tier, size, isPC, shieldName, crewSkillMods, overrides, useAlternate
 }) {
     const over = overrides ?? {};
     const dcs = narrativeDCs(tier, useAlternate);
-    const adjust = markAdjustment(tier, [markFromName(armorName), markFromName(defensesName)]);
-    const dcSource = adjust === 0 ? SOURCE + "Tier" : SOURCE + "ArmorMark";
     const crew = skillBonusFromCrew(crewSkillMods ?? [], tier);
 
     const result = {
-        averageDC: dcs.average + adjust,
-        hardDC: dcs.hard + adjust,
+        averageDC: dcs.average,
+        hardDC: dcs.hard,
         hpMax: narrativeHP(size, isPC),
         threshold: shieldThreshold(shieldName ?? null),
         skillBonus: crew.value,
         skillBonusGuessed: crew.guessed,
         sources: {
-            averageDC: dcSource,
-            hardDC: dcSource,
+            averageDC: SOURCE + "Tier",
+            hardDC: SOURCE + "Tier",
             hpMax: SOURCE + "Size",
             threshold: SOURCE + "Shields",
             skillBonus: SOURCE + (crew.guessed ? "Guessed" : "CrewSkills")

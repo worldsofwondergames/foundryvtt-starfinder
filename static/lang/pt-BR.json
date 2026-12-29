@@ -3116,7 +3116,6 @@
             "SkillBonusGuessed": "This ship has no crew skills to read, so the skill bonus is a guess. Replace it with the stat block's value.",
             "SkillModifiers": "Skill Modifiers",
             "Source": {
-                "ArmorMark": "From the ship's tier, adjusted for armor and defense marks",
                 "CrewSkills": "From the crew's skill modifiers",
                 "Guessed": "Guessed from the ship's tier, replace it if you know better",
                 "Override": "Set by the GM",

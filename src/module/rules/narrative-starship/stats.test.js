@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deriveNarrativeStats, markFromName, narrativeDCs, narrativeHP, shieldThreshold, skillBonusFromCrew } from "./stats.js";
+import { deriveNarrativeStats, narrativeDCs, narrativeHP, shieldThreshold, skillBonusFromCrew } from "./stats.js";
 
 describe("narrativeDCs", () => {
     it("uses the standard formula", () => {
@@ -16,16 +16,6 @@ describe("narrativeDCs", () => {
 
     it("uses the standard formula under tier 1 even when alternate", () => {
         expect(narrativeDCs(0.25, true)).toEqual({ average: 10, hard: 15 });
-    });
-});
-
-describe("markFromName", () => {
-    it("reads the Mk number", () => {
-        expect(markFromName("Mk 10 armor")).toBe(10);
-    });
-
-    it("returns null with no Mk", () => {
-        expect(markFromName("Basic Shields 10")).toBeNull();
     });
 });
 
@@ -78,29 +68,17 @@ describe("deriveNarrativeStats", () => {
         tier: 7,
         size: "medium",
         isPC: false,
-        armorName: null,
-        defensesName: null,
         shieldName: null,
         crewSkillMods: [],
         overrides: {},
         useAlternate: false
     };
 
-    it("adds 1 to both DCs when the highest mark reaches the tier", () => {
-        const r = deriveNarrativeStats({ ...base, armorName: "Mk 7 armor" });
-        expect([r.averageDC, r.hardDC]).toEqual([21, 26]);
-        expect(r.sources.averageDC).toBe("SFRPG.NarrativeStarship.Source.ArmorMark");
-    });
-
-    it("subtracts 1 when every present mark is under half the tier", () => {
-        const r = deriveNarrativeStats({ ...base, tier: 8, armorName: "Mk 3 armor", defensesName: "Mk 3 defenses" });
-        expect([r.averageDC, r.hardDC]).toEqual([21, 26]);
-    });
-
-    it("does not adjust when a mark is between half and full tier", () => {
-        const r = deriveNarrativeStats({ ...base, armorName: "Mk 5 armor", defensesName: "Mk 1 defenses" });
-        expect([r.averageDC, r.hardDC]).toEqual([20, 25]);
+    it("uses the tier formula whatever the armor and defenses", () => {
+        const r = deriveNarrativeStats({ ...base, tier: 8, armorName: "Mk 8 armor", defensesName: "Mk 8 defenses" });
+        expect([r.averageDC, r.hardDC]).toEqual([22, 27]);
         expect(r.sources.averageDC).toBe("SFRPG.NarrativeStarship.Source.Tier");
+        expect(r.sources.hardDC).toBe("SFRPG.NarrativeStarship.Source.Tier");
     });
 
     it("lets a non-null override win over each derived field", () => {
