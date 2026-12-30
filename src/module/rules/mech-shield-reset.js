@@ -34,3 +34,15 @@ export function mechShieldRefills(actors) {
 
     return [...refills.values()];
 }
+
+/**
+ * Whether a combatant just added is a mech that missed the reset at the start of
+ * its combat. A mech taken out and put back, or given a second token, had it already.
+ *
+ * @param {Combatant} combatant The combatant that was added.
+ * @returns {boolean}
+ */
+export function needsLateReset({ actor, combat }) {
+    if (actor?.type !== "mech" || !combat?.started) return false;
+    return actor.flags?.sfrpg?.resetForCombat !== combat.id;
+}

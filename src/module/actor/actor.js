@@ -25,6 +25,7 @@ import { rollOngoingConditions } from "../system/ongoing-condition.js";
 import { tickConditionTimers } from "../system/condition-timer.js";
 import { postEndCheckCards } from "../system/condition-end-check.js";
 import { } from "./crew-update.js";
+import { logMechPointChanges, mechPointChanges } from "../system/mech-points-log.js";
 
 /**
  * A data structure for storing damage statistics.
@@ -271,6 +272,8 @@ export class ActorSFRPG extends Mix(foundry.documents.Actor).with(ActorCondition
             console.warn("Starfinder | Floating HP preupdate failed!");
         }
 
+        options.mechPointChanges = mechPointChanges(this, changed);
+
         return super._preUpdate(changed, options, user);
 
     }
@@ -283,6 +286,7 @@ export class ActorSFRPG extends Mix(foundry.documents.Actor).with(ActorCondition
         } catch {
             console.warn("Starfinder | Floating HP update failed!");
         }
+        logMechPointChanges(this, options, userId);
     }
 
     /**

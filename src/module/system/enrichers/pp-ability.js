@@ -116,7 +116,7 @@ export default class PPAbilityEnricher extends BaseEnricher {
 
         // Deduct PP
         const newPP = currentPP - cost;
-        await actor.update({ "system.attributes.pp.value": newPP });
+        await actor.update({ "system.attributes.pp.value": newPP }, { mechPointsReported: true });
 
         // Extract description text from sibling nodes
         const parentP = element.closest("p");
@@ -138,7 +138,7 @@ export default class PPAbilityEnricher extends BaseEnricher {
             abilityName,
             cost,
             description,
-            ppSpent: game.i18n.format("SFRPG.Enrichers.PPAbility.PPSpent", { cost })
+            ppSpent: game.i18n.format("SFRPG.Enrichers.PPAbility.PPSpent", { cost, current: newPP, max: actor.system.attributes.pp.max })
         };
 
         const content = await renderTemplate(

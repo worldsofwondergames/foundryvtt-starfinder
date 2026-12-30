@@ -63,7 +63,7 @@ export async function payUpkeep(actor) {
             await postUpkeepCard(actor, "Disabled", { system: item.name });
             continue;
         }
-        await actor.update({ "system.attributes.pp.value": left });
+        await actor.update({ "system.attributes.pp.value": left }, { mechPointsReported: true });
         await postUpkeepCard(actor, "Paid", { system: item.name, amount: cost, current: left, max: actor.system.attributes.pp.max });
     }
 }

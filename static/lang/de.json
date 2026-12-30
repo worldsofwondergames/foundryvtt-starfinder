@@ -1127,7 +1127,7 @@
                 "DefaultName": "PP-Fähigkeit",
                 "InsufficientPP": "Nicht genug PP für {name}. Benötigt {cost} PP, aber nur {current} PP verfügbar.",
                 "NoMechSelected": "Du musst eine Mech-Figur ausgewählt haben, um diese Fähigkeit zu nutzen.",
-                "PPSpent": "{cost} PP ausgegeben",
+                "PPSpent": "{cost} PP ausgegeben ({current}/{max})",
                 "VariableCostPrompt": "Gib die auszugebenden PP ein (mindestens {min}, {available} verfügbar):",
                 "VariableCostTitle": "Variable PP-Kosten"
             },
@@ -2236,8 +2236,9 @@
                     }
                 },
                 "PPActions": "PP-Aktionen",
+                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "PPRegenMessage": "{name} regeneriert {amount} PP ({current}/{max})",
-                "PPSpent": "{amount} PP ausgegeben",
+                "PPSpent": "{amount} PP ausgegeben ({current}/{max})",
                 "SPRegenMessage": "{name} regeneriert {amount} SP ({current}/{max})",
                 "Special": {
                     "CalledShot": {
