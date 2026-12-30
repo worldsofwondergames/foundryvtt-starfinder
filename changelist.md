@@ -2,9 +2,11 @@
 
 ## New Features
 - The distance box on rulers grows with the size of the map. It keeps its normal size up to 12 squares on the long side, is about 3 times larger at 40 squares, and stops at 6 times
+- Number fields on actor sheets accept a sum, so typing 45-12 in Hit Points sets them to 33
 
 ## Bugfixes
 - Narrative Average and Hard DCs come from the ship's tier alone. Armor and defense marks no longer add or subtract 1. A GM can still override either DC
+- Text that is not a number in an actor sheet's number field, such as Hit Points, made Foundry refuse every change on the sheet with a "must be a number" error. The field now returns to its old value with a warning, and the other changes are saved
 
 # Version 14.3.2
 

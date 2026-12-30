@@ -15,6 +15,7 @@ import { getEquipmentBrowser } from "../../packs/equipment-browser.js";
 import { getSpellBrowser } from "../../packs/spell-browser.js";
 import { getStarshipBrowser } from "../../packs/starship-browser.js";
 import RollContext from "../../rolls/rollcontext.js";
+import { fixNumberInputs } from "./number-input.js";
 
 import { ActorTraitSelectorSFRPG } from "../../apps/trait-selectors/actor-trait-selector.js";
 
@@ -203,6 +204,9 @@ export class ActorSheetSFRPG extends foundry.appv1.sheets.ActorSheet {
 
     _getSubmitData(updateData = {}) {
         const data = super._getSubmitData(updateData);
+        if (fixNumberInputs(data, this.form.querySelectorAll("input[name]"))) {
+            ui.notifications.warn(game.i18n.localize("SFRPG.ActorSheet.InvalidNumber"));
+        }
         const expandedData = foundry.utils.expandObject(data);
 
         // Allow basic +/- math in currency fields

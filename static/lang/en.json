@@ -66,6 +66,7 @@
         "ActionSkill": "Skill Check",
         "ActionUtil": "Utility",
         "ActorSheet": {
+            "InvalidNumber": "Enter a number or a sum such as 45-12. The old value was kept.",
             "Attributes": {
                 "Skills": {
                     "SkillRanks": "Skill Ranks"
