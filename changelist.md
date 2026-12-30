@@ -1,4 +1,4 @@
-# Unreleased
+# Version 14.3.3
 
 ## New Features
 - The distance box on rulers grows with the size of the map. It keeps its normal size up to 12 squares on the long side, is about 3 times larger at 40 squares, and stops at 6 times
