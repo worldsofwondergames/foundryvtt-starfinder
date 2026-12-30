@@ -2,10 +2,12 @@ import { ActorItemHelper, onCreateItemCollection } from "../actor/actor-inventor
 import { ItemCollectionSheet } from "../apps/item-collection-sheet.js";
 
 import { RPC } from "../rpc.js";
+import { releaseAutoSelection } from "./auto-selection.js";
 import { applyRulerLabelScale } from "./ruler-label-scale.js";
 
 Hooks.on('canvasReady', onCanvasReady);
 Hooks.on('canvasReady', applyRulerLabelScale);
+Hooks.on('canvasReady', releaseAutoSelection);
 Hooks.on('createToken', onTokenCreated);
 Hooks.on('updateToken', onTokenUpdated);
 

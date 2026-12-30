@@ -11,6 +11,7 @@
 - Text that is not a number in an actor sheet's number field, such as Hit Points, made Foundry refuse every change on the sheet with a "must be a number" error. The field now returns to its old value with a warning, and the other changes are saved
 - A turn set directly, such as with "Set as current" in Combat Tracker Dock, posted no turn card and gave mechs no PP or SP. It now counts as a change of turn
 - A mech at full SP or PP when its turn came got nothing back if the GM stepped back a turn, the mech lost points, and its turn came again
+- A player who owns several tokens in a scene, none of them their assigned character's, had all of them selected when the scene opened, so moving one moved the rest. None are selected now, and the player picks which to move
 
 # Version 14.3.2
 
