@@ -3,10 +3,14 @@
 ## New Features
 - The distance box on rulers grows with the size of the map. It keeps its normal size up to 12 squares on the long side, is about 3 times larger at 40 squares, and stops at 6 times
 - Number fields on actor sheets accept a sum, so typing 45-12 in Hit Points sets them to 33
+- A change to a mech's PP or SP that no other card reports is whispered to its owners and the GMs, with the old and new values and who made it. Every change is also written to the browser console. Cards for actions that cost PP show what is left
+- A mech added to a fight that has started gets its initial PP and full shields, once per combat
 
 ## Bugfixes
 - Narrative Average and Hard DCs come from the ship's tier alone. Armor and defense marks no longer add or subtract 1. A GM can still override either DC
 - Text that is not a number in an actor sheet's number field, such as Hit Points, made Foundry refuse every change on the sheet with a "must be a number" error. The field now returns to its old value with a warning, and the other changes are saved
+- A turn set directly, such as with "Set as current" in Combat Tracker Dock, posted no turn card and gave mechs no PP or SP. It now counts as a change of turn
+- A mech at full SP or PP when its turn came got nothing back if the GM stepped back a turn, the mech lost points, and its turn came again
 
 # Version 14.3.2
 

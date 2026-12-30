@@ -160,7 +160,7 @@ export const ActorMechMixin = (superclass) => class extends superclass {
                 ui.notifications.warn(game.i18n.localize("SFRPG.MechSheet.Actions.InsufficientPP"));
                 return null;
             }
-            await this.update({ "system.attributes.pp.value": currentPP - ppCost });
+            await this.update({ "system.attributes.pp.value": currentPP - ppCost }, { mechPointsReported: true });
         }
 
         // A failing auxiliary component may stop the system from doing anything.
@@ -280,7 +280,7 @@ export const ActorMechMixin = (superclass) => class extends superclass {
         }
 
         const ppSpent = (ppCost !== null && ppCost !== undefined && ppCost > 0)
-            ? game.i18n.format("SFRPG.MechSheet.Actions.PPSpent", { amount: ppCost })
+            ? game.i18n.format("SFRPG.MechSheet.Actions.PPSpent", { amount: ppCost, current: this.system.attributes.pp.value, max: this.system.attributes.pp.max })
             : null;
 
         const templateData = {
@@ -903,7 +903,7 @@ export const ActorMechMixin = (superclass) => class extends superclass {
     async spendAttackPowerPoints(weapon, cost) {
         const pp = this.system.attributes.pp;
         const current = Math.max(0, (pp.value || 0) - cost);
-        await this.update({ "system.attributes.pp.value": current });
+        await this.update({ "system.attributes.pp.value": current }, { mechPointsReported: true });
         await ChatMessage.create({
             speaker: ChatMessage.getSpeaker({ actor: this }),
             content: `<p>${game.i18n.format("SFRPG.MechSheet.Weapon.AttackPPSpent", { name: this.name, weapon: weapon.name, amount: cost, current, max: pp.max })}</p>`,

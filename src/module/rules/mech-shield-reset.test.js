@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mechShieldRefills } from "./mech-shield-reset.js";
+import { mechShieldRefills, needsLateReset } from "./mech-shield-reset.js";
 
 let nextId = 0;
 
@@ -62,5 +62,26 @@ describe("mechShieldRefills", () => {
 
     it("returns nothing when the combat has no actors to read", () => {
         expect(mechShieldRefills(undefined)).toEqual([]);
+    });
+});
+
+describe("needsLateReset", () => {
+    const combat = { id: "fight", started: true };
+    const mech = flags => ({ type: "mech", flags: { sfrpg: flags } });
+
+    it("is true for a mech last reset for another combat", () => {
+        expect(needsLateReset({ actor: mech({ resetForCombat: "older" }), combat })).toBe(true);
+    });
+
+    it("is false for a mech put back into the same combat", () => {
+        expect(needsLateReset({ actor: mech({ resetForCombat: "fight" }), combat })).toBe(false);
+    });
+
+    it("is false before the combat starts", () => {
+        expect(needsLateReset({ actor: mech({}), combat: { ...combat, started: false } })).toBe(false);
+    });
+
+    it("is false for anything but a mech", () => {
+        expect(needsLateReset({ actor: { type: "npc" }, combat })).toBe(false);
     });
 });

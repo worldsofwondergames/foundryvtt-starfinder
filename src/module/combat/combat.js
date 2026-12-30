@@ -6,7 +6,7 @@ import { postRoundEndCheckCards } from "../system/condition-end-check.js";
 import { postTurnStartFailures } from "../system/mech-failure-link.js";
 import { postsPhaseCard } from "../rules/combat-cards.js";
 import { nextCombatType, starshipCombatTypeForMode } from "../rules/narrative-starship/mode.js";
-import { resolveEventData } from "./combat-event-data.js";
+import { impliedEventData, resolveEventData } from "./combat-event-data.js";
 import { applyMechTurnChanges } from "./mech-turn-changes.js";
 import { runTurnEvent } from "./turn-event.js";
 import { openNarrativeTacticsDialog } from "../apps/narrative-tactics-dialog.js";
@@ -435,15 +435,17 @@ export class CombatSFRPG extends foundry.documents.Combat {
         if (!game.users.activeGM?.isSelf) return;
 
         // Handle timed events if the event that is occurring is phase/round/turn advance.
-        if (options.eventData) {
-            this._handleTimedEffects(options.eventData);
+        // A module can set the turn without the event data, so it is worked out from the combat then.
+        const sentData = options.eventData ?? impliedEventData(this, options);
+        if (sentData) {
+            this._handleTimedEffects(sentData);
 
             // Run here rather than from onAfterUpdateCombat, which fires only on
             // the client that changed the turn. When a player ends their own
             // turn, that is the player's client, and the GM would never see it.
             // The new turn's cards, then its mech's System Failure card, then the
             // regeneration, posted one after another so they read in that order.
-            const eventData = resolveEventData(options.eventData, this);
+            const eventData = resolveEventData(sentData, this);
             runTurnEvent("Turn change cards", async () => {
                 await this._printChatCards(eventData);
                 if (eventData.direction > 0) await this._postTurnStartFailures(eventData);
@@ -898,7 +900,7 @@ export class CombatSFRPG extends foundry.documents.Combat {
 
         // Ensure the turn order remains with the same combatant
         if ( updateTurn && currentId ) {
-            await this.update({turn: this.turns.findIndex(t => t.id === currentId)});
+            await this.update({turn: this.turns.findIndex(t => t.id === currentId)}, { turnEvents: false });
         }
 
         // Create multiple chat messages

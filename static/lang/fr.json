@@ -1121,7 +1121,7 @@
                 "DefaultName": "Capacité à PP",
                 "InsufficientPP": "PP insuffisants pour {name}. Nécessite {cost} PP, mais seulement {current} PP disponibles.",
                 "NoMechSelected": "Vous devez avoir sélectionné un jeton de mécha pour utiliser cette capacité.",
-                "PPSpent": "{cost} PP dépensés",
+                "PPSpent": "{cost} PP dépensés ({current}/{max})",
                 "VariableCostPrompt": "Saisissez les PP à dépenser (minimum {min}, {available} disponibles) :",
                 "VariableCostTitle": "Coût en PP variable"
             },
@@ -2229,8 +2229,9 @@
                     }
                 },
                 "PPActions": "Actions à PP",
+                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "PPRegenMessage": "{name} régénère {amount} PP ({current}/{max})",
-                "PPSpent": "{amount} PP dépensés",
+                "PPSpent": "{amount} PP dépensés ({current}/{max})",
                 "SPRegenMessage": "{name} régénère {amount} PB ({current}/{max})",
                 "Special": {
                     "CalledShot": {

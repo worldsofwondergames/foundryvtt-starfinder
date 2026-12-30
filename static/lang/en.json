@@ -1121,7 +1121,7 @@
                 "DefaultName": "PP Ability",
                 "InsufficientPP": "Insufficient PP for {name}. Requires {cost} PP, but only {current} PP available.",
                 "NoMechSelected": "You must have a mech token selected to use this ability.",
-                "PPSpent": "{cost} PP Spent",
+                "PPSpent": "{cost} PP Spent ({current}/{max})",
                 "VariableCostPrompt": "Enter PP to spend (minimum {min}, {available} available):",
                 "VariableCostTitle": "Variable PP Cost"
             },
@@ -2229,8 +2229,9 @@
                     }
                 },
                 "PPActions": "PP Actions",
+                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "PPRegenMessage": "{name} regenerates {amount} PP ({current}/{max})",
-                "PPSpent": "{amount} PP spent",
+                "PPSpent": "{amount} PP spent ({current}/{max})",
                 "SPRegenMessage": "{name} regenerates {amount} SP ({current}/{max})",
                 "Special": {
                     "CalledShot": {

@@ -1127,7 +1127,7 @@
                 "DefaultName": "Habilidade de PP",
                 "InsufficientPP": "PP insuficientes para {name}. Requer {cost} PP, mas apenas {current} PP disponíveis.",
                 "NoMechSelected": "Você precisa ter um token de mech selecionado para usar esta habilidade.",
-                "PPSpent": "{cost} PP Gastos",
+                "PPSpent": "{cost} PP Gastos ({current}/{max})",
                 "VariableCostPrompt": "Informe os PP a gastar (mínimo {min}, {available} disponíveis):",
                 "VariableCostTitle": "Custo Variável de PP"
             },
@@ -2237,8 +2237,9 @@
                     }
                 },
                 "PPActions": "Ações de PP",
+                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "PPRegenMessage": "{name} regenera {amount} PP ({current}/{max})",
-                "PPSpent": "{amount} PP gastos",
+                "PPSpent": "{amount} PP gastos ({current}/{max})",
                 "SPRegenMessage": "{name} regenera {amount} PEsc ({current}/{max})",
                 "Special": {
                     "CalledShot": {

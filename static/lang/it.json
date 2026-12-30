@@ -1127,7 +1127,7 @@
                 "DefaultName": "Capacità a PP",
                 "InsufficientPP": "PP insufficienti per {name}. Richiede {cost} PP, ma ne hai solo {current} disponibili.",
                 "NoMechSelected": "Devi avere un token di un mech selezionato per usare questa capacità.",
-                "PPSpent": "{cost} PP spesi",
+                "PPSpent": "{cost} PP spesi ({current}/{max})",
                 "VariableCostPrompt": "Inserisci i PP da spendere (minimo {min}, {available} disponibili):",
                 "VariableCostTitle": "Costo variabile in PP"
             },
@@ -2237,8 +2237,9 @@
                     }
                 },
                 "PPActions": "Azioni a PP",
+                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "PPRegenMessage": "{name} rigenera {amount} PP ({current}/{max})",
-                "PPSpent": "{amount} PP spesi",
+                "PPSpent": "{amount} PP spesi ({current}/{max})",
                 "SPRegenMessage": "{name} rigenera {amount} PSc ({current}/{max})",
                 "Special": {
                     "CalledShot": {

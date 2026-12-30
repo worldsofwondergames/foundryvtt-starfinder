@@ -1127,7 +1127,7 @@
                 "DefaultName": "PP能力",
                 "InsufficientPP": "{name} に必要なPPが足りません。{cost} PPが必要ですが、使用可能なのは {current} PPのみです。",
                 "NoMechSelected": "この能力を使うにはメックのトークンを選択してください。",
-                "PPSpent": "{cost} PP消費",
+                "PPSpent": "{cost} PP消費 ({current}/{max})",
                 "VariableCostPrompt": "消費するPPを入力してください (最小 {min}、使用可能 {available}):",
                 "VariableCostTitle": "可変PPコスト"
             },
@@ -2237,8 +2237,9 @@
                     }
                 },
                 "PPActions": "PPアクション",
+                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "PPRegenMessage": "{name} は {amount} PPを回復しました ({current}/{max})",
-                "PPSpent": "{amount} PP消費",
+                "PPSpent": "{amount} PP消費 ({current}/{max})",
                 "SPRegenMessage": "{name} は {amount} SPを回復しました ({current}/{max})",
                 "Special": {
                     "CalledShot": {

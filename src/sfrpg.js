@@ -52,7 +52,7 @@ import { updateNotification } from './module/apps/update-notification';
 import SFRPGModifier from "./module/modifiers/modifier.js";
 import { SFRPGEffectType, SFRPGModifierType, SFRPGModifierTypes } from "./module/modifiers/types.js";
 import { RPC } from "./module/rpc.js";
-import { mechShieldRefills } from "./module/rules/mech-shield-reset.js";
+import { mechShieldRefills, needsLateReset } from "./module/rules/mech-shield-reset.js";
 import registerSystemRules from "./module/rules.js";
 import { registerSystemSettings } from "./module/system/settings.js";
 import { addHouseRulesHeading } from "./module/system/house-rules.js";
@@ -927,8 +927,23 @@ CombatSFRPG.startSteps.push(initializeNarrativeState);
 
 // A start of combat step rather than a combatStart hook, which nothing waits
 // for, so the Mech Combat Start card comes before the first round's card.
-CombatSFRPG.startSteps.push(async (combat) => {
-    const mechCombatants = combat.combatants.filter(c => c.actor?.type === "mech");
+CombatSFRPG.startSteps.push(combat => resetMechsForCombat(combat, combat.combatants.contents));
+
+// A mech added once the fight is running gets the same reset, once per combat.
+Hooks.on("createCombatant", combatant => {
+    if (!game.users.activeGM?.isSelf) return;
+    if (needsLateReset(combatant)) resetMechsForCombat(combatant.combat, [combatant]);
+});
+
+/**
+ * Give mechs their initial PP and full shields, clear their conditions, and
+ * tell the GMs.
+ *
+ * @param {Combat} combat The combat the mechs are in.
+ * @param {Array<Combatant>} combatants The combatants to reset. Any that are not mechs are left alone.
+ */
+async function resetMechsForCombat(combat, combatants) {
+    const mechCombatants = combatants.filter(c => c.actor?.type === "mech");
     if (mechCombatants.length === 0) return;
 
     const removedConditions = [];
@@ -938,7 +953,7 @@ CombatSFRPG.startSteps.push(async (combat) => {
         const pp = actor.system.attributes.pp;
 
         if (pp.value !== pp.initial) {
-            await actor.update({"system.attributes.pp.value": pp.initial});
+            await actor.update({"system.attributes.pp.value": pp.initial}, { mechPointsReported: true });
         }
 
         // The thresholds already crossed belong to the encounter just ended. A
@@ -950,6 +965,7 @@ CombatSFRPG.startSteps.push(async (combat) => {
             if (claim.startsWith(`${actor.uuid}:`)) announcedFailures.delete(claim);
         }
         await actor.setFlag("sfrpg", "failureEpoch", foundry.utils.randomID(8));
+        await actor.setFlag("sfrpg", "resetForCombat", combat.id);
 
         const conditionNames = [];
         for (const effect of CONFIG.SFRPG.statusEffects) {
@@ -978,7 +994,7 @@ CombatSFRPG.startSteps.push(async (combat) => {
     // unlinked token's actor is synthetic and cannot be updated in a batch.
     const refilledShields = mechShieldRefills(mechCombatants.map(c => c.actor));
     for (const {actor, sp} of refilledShields) {
-        await actor.update({"system.attributes.sp.value": sp});
+        await actor.update({"system.attributes.sp.value": sp}, { mechPointsReported: true });
     }
 
     const gmUsers = game.users.filter(u => u.isGM).map(u => u.id);
@@ -1011,7 +1027,7 @@ CombatSFRPG.startSteps.push(async (combat) => {
         content: asChatHtml(lines.join("<br>")),
         whisper: gmUsers
     });
-});
+}
 
 // Set this hook up outside of init for the sake of module compatibility.
 Hooks.on("renderGamePause", () => {

@@ -119,8 +119,8 @@ async function regenerateShieldPoints(combatant, eventData) {
 }
 
 /**
- * Writes one pool's regeneration, marks the round settled, and tells the mech's
- * owners and the GMs what came back.
+ * Writes one pool's regeneration, marks the round settled when points came back,
+ * and tells the mech's owners and the GMs.
  *
  * @param {Combatant} combatant The mech's combatant.
  * @param {object} options
@@ -134,16 +134,15 @@ async function regenerateShieldPoints(combatant, eventData) {
 async function applyRegen(combatant, { flag, round, path, pool, value, message }) {
     const actor = combatant.actor;
 
-    if (value !== null) {
-        await actor.update({[path]: value});
+    // Only points that came back settle the round. A mech at full that is hit after
+    // the GM steps back a turn still gets its points when the turn comes again.
+    if (value === null) {
+        console.log(`Starfinder | ${actor.name}: nothing regenerated in round ${round} (${path}, ${pool.value}/${pool.max})`);
+        return;
     }
 
-    // Mark the round settled whether or not anything changed. A mech that was
-    // already at full has still had this turn's regeneration resolved, and the GM
-    // stepping back to it must not open a second helping.
+    await actor.update({[path]: value}, { mechPointsReported: true });
     await combatant.setFlag("sfrpg", flag, round);
-
-    if (value === null) return;
 
     await ChatMessage.create({
         speaker: ChatMessage.getSpeaker({actor}),
