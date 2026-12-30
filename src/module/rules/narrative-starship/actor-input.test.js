@@ -8,8 +8,6 @@ describe("narrativeInputFromShip", () => {
             tier: 3,
             size: "medium",
             isPC: false,
-            armorName: null,
-            defensesName: null,
             shieldName: null,
             crewSkillMods: [],
             overrides: { averageDC: undefined, hardDC: undefined, hpMax: undefined, threshold: undefined, skillBonus: undefined },
@@ -37,8 +35,6 @@ describe("narrativeInputFromShip", () => {
         ];
         const input = narrativeInputFromShip(system, items, true);
         expect(input.isPC).toBe(true);
-        expect(input.armorName).toBe("Mk 5 armor");
-        expect(input.defensesName).toBeNull();
         expect(input.shieldName).toBe("Heavy Shields 120");
         expect(input.crewSkillMods).toEqual([12, 9]);
         expect(input.overrides).toEqual({ averageDC: 22, hardDC: null, hpMax: 7, threshold: 3, skillBonus: 15 });

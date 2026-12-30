@@ -27,7 +27,7 @@ const derived = {
     skillBonusGuessed: true,
     sources: {
         averageDC: "SFRPG.NarrativeStarship.Source.Tier",
-        hardDC: "SFRPG.NarrativeStarship.Source.ArmorMark",
+        hardDC: "SFRPG.NarrativeStarship.Source.Override",
         hpMax: "SFRPG.NarrativeStarship.Source.Size",
         threshold: "SFRPG.NarrativeStarship.Source.Shields",
         skillBonus: "SFRPG.NarrativeStarship.Source.Guessed"
