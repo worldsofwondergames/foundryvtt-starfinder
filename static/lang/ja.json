@@ -66,7 +66,6 @@
         "ActionSkill": "技能判定",
         "ActionUtil": "ユーティリティ",
         "ActorSheet": {
-            "InvalidNumber": "Enter a number or a sum such as 45-12. The old value was kept.",
             "Attributes": {
                 "Skills": {
                     "SkillRanks": "技能ランク"
@@ -154,6 +153,7 @@
                     "ConstitutionTooltip": "耐久力基本値: {mod}"
                 }
             },
+            "InvalidNumber": "Enter a number or a sum such as 45-12. The old value was kept.",
             "Inventory": {
                 "Container": {
                     "AcceptedItemTypes": "収納可能なアイテムタイプ",
@@ -2237,9 +2237,9 @@
                     }
                 },
                 "PPActions": "PPアクション",
-                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "PPRegenMessage": "{name} は {amount} PPを回復しました ({current}/{max})",
                 "PPSpent": "{amount} PP消費 ({current}/{max})",
+                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "SPRegenMessage": "{name} は {amount} SPを回復しました ({current}/{max})",
                 "Special": {
                     "CalledShot": {

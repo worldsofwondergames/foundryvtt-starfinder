@@ -66,7 +66,6 @@
         "ActionSkill": "Teste de Perícia",
         "ActionUtil": "Utilitário",
         "ActorSheet": {
-            "InvalidNumber": "Enter a number or a sum such as 45-12. The old value was kept.",
             "Attributes": {
                 "Skills": {
                     "SkillRanks": "Graduação Perícias"
@@ -154,6 +153,7 @@
                     "ConstitutionTooltip": "Constituição Base: {mod}"
                 }
             },
+            "InvalidNumber": "Enter a number or a sum such as 45-12. The old value was kept.",
             "Inventory": {
                 "Container": {
                     "AcceptedItemTypes": "Tipos de Itens Aceitos",
@@ -2237,9 +2237,9 @@
                     }
                 },
                 "PPActions": "Ações de PP",
-                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "PPRegenMessage": "{name} regenera {amount} PP ({current}/{max})",
                 "PPSpent": "{amount} PP gastos ({current}/{max})",
+                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "SPRegenMessage": "{name} regenera {amount} PEsc ({current}/{max})",
                 "Special": {
                     "CalledShot": {

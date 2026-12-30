@@ -67,7 +67,6 @@
         "ActionSkill": "Prueba de Habilidad",
         "ActionUtil": "Utilidad",
         "ActorSheet": {
-            "InvalidNumber": "Enter a number or a sum such as 45-12. The old value was kept.",
             "Attributes": {
                 "Skills": {
                     "SkillRanks": "Rangos de Habilidad"
@@ -155,6 +154,7 @@
                     "ConstitutionTooltip": "Constitución Base: {mod}"
                 }
             },
+            "InvalidNumber": "Enter a number or a sum such as 45-12. The old value was kept.",
             "Inventory": {
                 "Container": {
                     "AcceptedItemTypes": "Tipos de objeto aceptados",
@@ -2233,9 +2233,9 @@
                     }
                 },
                 "PPActions": "Acciones de PP",
-                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "PPRegenMessage": "{name} regenera {amount} PP ({current}/{max})",
                 "PPSpent": "{amount} PP gastados ({current}/{max})",
+                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "SPRegenMessage": "{name} regenera {amount} PEsc ({current}/{max})",
                 "Special": {
                     "CalledShot": {

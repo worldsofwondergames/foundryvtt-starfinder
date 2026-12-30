@@ -66,7 +66,6 @@
         "ActionSkill": "Skill Check",
         "ActionUtil": "Utility",
         "ActorSheet": {
-            "InvalidNumber": "Enter a number or a sum such as 45-12. The old value was kept.",
             "Attributes": {
                 "Skills": {
                     "SkillRanks": "Skill Ranks"
@@ -154,6 +153,7 @@
                     "ConstitutionTooltip": "Constitution Base: {mod}"
                 }
             },
+            "InvalidNumber": "Enter a number or a sum such as 45-12. The old value was kept.",
             "Inventory": {
                 "Container": {
                     "AcceptedItemTypes": "Accepted item types",
@@ -2229,9 +2229,9 @@
                     }
                 },
                 "PPActions": "PP Actions",
-                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "PPRegenMessage": "{name} regenerates {amount} PP ({current}/{max})",
                 "PPSpent": "{amount} PP spent ({current}/{max})",
+                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "SPRegenMessage": "{name} regenerates {amount} SP ({current}/{max})",
                 "Special": {
                     "CalledShot": {

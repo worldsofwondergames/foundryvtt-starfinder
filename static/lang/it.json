@@ -66,7 +66,6 @@
         "ActionSkill": "Prova di Abilità",
         "ActionUtil": "Util",
         "ActorSheet": {
-            "InvalidNumber": "Enter a number or a sum such as 45-12. The old value was kept.",
             "Attributes": {
                 "Skills": {
                     "SkillRanks": "Gradi assegnati alle Abilità"
@@ -154,6 +153,7 @@
                     "ConstitutionTooltip": "Costituzione di base: {mod}"
                 }
             },
+            "InvalidNumber": "Enter a number or a sum such as 45-12. The old value was kept.",
             "Inventory": {
                 "Container": {
                     "AcceptedItemTypes": "Tipi di oggetti accettati",
@@ -2237,9 +2237,9 @@
                     }
                 },
                 "PPActions": "Azioni a PP",
-                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "PPRegenMessage": "{name} rigenera {amount} PP ({current}/{max})",
                 "PPSpent": "{amount} PP spesi ({current}/{max})",
+                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "SPRegenMessage": "{name} rigenera {amount} PSc ({current}/{max})",
                 "Special": {
                     "CalledShot": {

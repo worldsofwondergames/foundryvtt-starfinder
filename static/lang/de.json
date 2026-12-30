@@ -66,7 +66,6 @@
         "ActionSkill": "Fertigkeitswurf",
         "ActionUtil": "Unterstützung",
         "ActorSheet": {
-            "InvalidNumber": "Enter a number or a sum such as 45-12. The old value was kept.",
             "Attributes": {
                 "Skills": {
                     "SkillRanks": "Fertigkeitsränge"
@@ -154,6 +153,7 @@
                     "ConstitutionTooltip": "Konstitutionsgrundwert: {mod}"
                 }
             },
+            "InvalidNumber": "Enter a number or a sum such as 45-12. The old value was kept.",
             "Inventory": {
                 "Container": {
                     "AcceptedItemTypes": "Akzeptierte Arten von Gegenständen",
@@ -2236,9 +2236,9 @@
                     }
                 },
                 "PPActions": "PP-Aktionen",
-                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "PPRegenMessage": "{name} regeneriert {amount} PP ({current}/{max})",
                 "PPSpent": "{amount} PP ausgegeben ({current}/{max})",
+                "PointsChanged": "{name}: {pool} changed from {from} to {to} (maximum {max}) by {user}",
                 "SPRegenMessage": "{name} regeneriert {amount} SP ({current}/{max})",
                 "Special": {
                     "CalledShot": {
